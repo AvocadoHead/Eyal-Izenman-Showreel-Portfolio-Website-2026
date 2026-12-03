@@ -102,11 +102,12 @@ const CHAPS=[[12.6,19.8,'00','MOTION','rhythm · form · code'],...[[16.6,34.6,'
 /* ---------- scene ---------- */
 const stage=$('stage');
 // Quality tier. Phones and small tablets get fewer birds and marbles, a smaller shadow map and a capped pixel ratio;
-// frame() then trims resolution, bird shadows and bird count further if the device still can't keep up. ?q=hi / ?q=lo force a tier.
+// On sustained slow frames, trim shadows and flock density before reducing drawing-buffer resolution.
+// ?q=hi / ?q=lo select the initial quality tier.
 const QS=new URLSearchParams(location.search).get('q'),
       LITE=QS==='lo'||(QS!=='hi'&&((matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900)||(navigator.hardwareConcurrency||8)<=4));
 document.documentElement.classList.toggle('lite',LITE);
-const DPR0=Math.min(window.devicePixelRatio||1,LITE?1.5:2),PRMIN=LITE?.7:.9;let PR=DPR0;
+const DPR0=Math.min(window.devicePixelRatio||1,LITE?1.5:2),PRMIN=Math.min(DPR0,1.25);let PR=DPR0;
 let renderer;try{renderer=new THREE.WebGLRenderer({antialias:!LITE||DPR0<1.5,powerPreference:'high-performance'});}catch(error){location.replace('works.html?view=classic');return;}
 renderer.domElement.addEventListener('webglcontextlost',()=>location.replace('works.html?view=classic'));
 renderer.setPixelRatio(PR);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -630,12 +631,16 @@ function syncVideos(){const open=lb.classList.contains('on'),reach=LITE?46:92;
     const want=!open&&!document.hidden&&G.visible&&Math.hypot(G.position.x-cam.position.x,G.position.z-cam.position.z)<reach;
     if(want&&v.paused)v.play().catch(()=>{});else if(!want&&!v.paused)v.pause();}}
 function adapt(dt,now){perfAcc+=dt;perfN++;if(perfN<40)return;const avg=perfAcc/perfN;perfAcc=0;perfN=0;
-  if(now-bootT<2500||document.hidden)return;
-  if(avg>1/36){perfGood=0; // too slow: resolution first, then bird shadows, then fewer birds
-    if(PR>PRMIN+.01){PR=Math.max(PRMIN,PR*.82);renderer.setPixelRatio(PR);resize();}
-    else if(birds.castShadow)birds.castShadow=false;
-    else if(NBA>NB*.45){NBA=Math.round(NBA*.75);birds.count=NBA;}}
-  else if(avg<1/54&&++perfGood>=5&&PR<DPR0){PR=Math.min(DPR0,PR*1.1);renderer.setPixelRatio(PR);resize();perfGood=0;}}
+  if(now-bootT<2500||document.hidden){perfGood=0;return;}
+  if(avg>1/36){perfGood=0;
+    // Preserve screen detail by spending less on the moving flock first.
+    if(birds.castShadow)birds.castShadow=false;
+    else if(NBA>NB*.6){NBA=Math.max(Math.ceil(NB*.6),Math.round(NBA*.8));birds.count=NBA;}
+    else if(PR>PRMIN+.01){PR=Math.max(PRMIN,PR*.88);renderer.setPixelRatio(PR);resize();}
+  }else if(avg<1/54){
+    if(PR<DPR0&&++perfGood>=5){PR=Math.min(DPR0,PR*1.1);renderer.setPixelRatio(PR);resize();perfGood=0;}
+  }else perfGood=0;
+}
 function frame(){requestAnimationFrame(frame);
   const now=performance.now(),dt=Math.min(.25,(now-lastF)/1000),K=r=>1-Math.exp(-dt*r),r=stage.getBoundingClientRect(),u=r.width/100;lastF=now;adapt(dt,now);
   let t;
