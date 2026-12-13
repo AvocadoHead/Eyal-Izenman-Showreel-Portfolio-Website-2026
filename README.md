@@ -1,38 +1,17 @@
-# Ei — Eyal Izenman
+# Ei · Eyal Izenman
 
-A standalone, static portfolio: scroll to move through the gallery, or play the reel with music. Aether Gallery opens https://gallery3-d.vercel.app/.
+[Visit the portfolio](https://avocadohead.github.io/Eyal-Izenman-Showreel-Portfolio-Website-2026/)
 
-## Publish with GitHub Pages
+Choose a film on the opening screen. Scroll to pull the shot into six playable strings or press Play to follow the 88-second score. The same shot comes back together in the Motion chapter. Select a film or print to see the full work.
 
-1. Extract this ZIP. Put the **contents** of `Ei-Portfolio-GitHub` at the root of a new GitHub repository, so `index.html` is at the top level. Do not upload the ZIP itself. GitHub Desktop is convenient for uploading the included videos.
-2. Commit and push to `main`.
-3. In the repository, open **Settings → Pages**. Choose **Deploy from a branch**, then **main** and **/(root)**, and Save.
-4. Use the **Visit site** link shown in Pages after deployment completes.
+- [Interactive reel](https://avocadohead.github.io/Eyal-Izenman-Showreel-Portfolio-Website-2026/#reel) · Three.js, guitar synthesis, flock choreography, film gallery and interactive prints.
+- [Studio](https://avocadohead.github.io/Eyal-Izenman-Showreel-Portfolio-Website-2026/#studio) · Seven cuts of the score, [Simpler](https://avocadohead.github.io/Simpler/) and the handmade lighting series High Beams (אורות גבוהים).
+- [About](https://avocadohead.github.io/Eyal-Izenman-Showreel-Portfolio-Website-2026/#about) · Music, editing and selected projects.
 
-Keep `.nojekyll` in the repository. No build, package installation, backend, API key, ChatGPT account, or OpenAI hosting is required. All local paths work both at a domain root and under a repository subdirectory. To change hosts, publish the same folder on any static web host.
+Index gives direct access to films, excerpts, artwork, creative code and a recording of the earlier showreel. Reduced motion and browsers without WebGL get an inline index. Opening a film never requires a streaming account.
 
-## Run locally
+## Hosting
 
-From this folder, run `python3 -m http.server 8000` and open `http://localhost:8000/`. Use HTTP rather than opening the HTML as a local file, because the gallery loads videos and its catalog.
+This branch serves the static production build at its root through GitHub Pages. Keep `.nojekyll`, relative asset paths and the domain verification file. The old film, experience and works pages redirect into the portfolio. Serve this folder over HTTP for a local preview.
 
-## What is included
-
-- `index.html`: interactive scrolling gallery and film playback.
-- `film.html`: linear presentation with Play/Pause, Resume and explicit Replay.
-- `works.html`: direct work index, keyboard-accessible full-film player, and fallback when 3D rendering is unavailable or reduced motion is requested.
-- `full/`: 11 complete films, serving 12 gallery frames. The two Surreal frames open the same complete film.
-- `v/`: short gallery excerpts, including the three commercial excerpts.
-- `art/`, `posters/`, `fonts/`, `three.min.js`, `data.js`, and `soundtrack-cut3.mp3`: local assets. The soundtrack analysis in data.js belongs with the supplied soundtrack.
-- `licenses/`: third-party library and font notices. No new license is granted to the portfolio media by this package.
-
-Pause preserves the exact playback position, including near the end. Scrolling deliberately returns to manual gallery navigation. Replay is the explicit restart action. Native full-film video controls keep their playback position on pause.
-
-The three commercial projects remain excerpts because their complete sources were not supplied. Optional YouTube links and the Aether Gallery destination use their external sites; playback of the supplied complete films uses the local files.
-
-## Editing
-
-Edit the `FULL` title-to-file map in `index.html` and `full-film-catalog.json` together when changing full-film sources. Keep filenames and capitalization consistent. The published domain is not embedded in runtime asset paths. Once you choose a permanent URL, you may set an absolute `og:image` URL in the HTML metadata for social previews.
-
-The original uploaded ZIP and the previously hosted versions were preserved separately. This folder contains the release files only, without hosting credentials or platform configuration.
-
-GitHub references: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site and https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github
+Third-party notices are in `licenses/`. Publication does not grant reuse rights to the films, artwork, recordings or photography.
