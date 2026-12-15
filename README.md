@@ -2,7 +2,7 @@
 
 [Visit the portfolio](https://avocadohead.github.io/Eyal-Izenman-Showreel-Portfolio-Website-2026/)
 
-Choose a film on the opening screen. Scroll to pull the shot into six playable strings or press Play to follow the 88-second score. The same shot comes back together in the Motion chapter. Select a film or print to see the full work.
+Choose a film on the opening screen. Scroll to pull the shot into six playable strings or press Play to follow the 88-second score. In Motion, 84 tiles reveal the harbour from *Les Muses Géantes* after the *Surrealness* opening. Choosing another preview brings that film back on the tiles. Select a film or print to see the full work.
 
 - [Interactive reel](https://avocadohead.github.io/Eyal-Izenman-Showreel-Portfolio-Website-2026/#reel) · Three.js, guitar synthesis, flock choreography, film gallery and interactive prints.
 - [Studio](https://avocadohead.github.io/Eyal-Izenman-Showreel-Portfolio-Website-2026/#studio) · Seven cuts of the score, [Simpler](https://avocadohead.github.io/Simpler/) and the handmade lighting series High Beams (אורות גבוהים).
