@@ -6,9 +6,9 @@ Choose a film on the opening screen. Scroll to pull the shot into six playable s
 
 - [Interactive reel](https://avocadohead.github.io/Eyal-Izenman-Showreel-Portfolio-Website-2026/#reel) · Three.js, guitar synthesis, flock choreography, film gallery and interactive prints.
 - [Studio](https://avocadohead.github.io/Eyal-Izenman-Showreel-Portfolio-Website-2026/#studio) · Seven cuts of the score, [Simpler](https://avocadohead.github.io/Simpler/) and the handmade lighting series High Beams (אורות גבוהים).
-- [About](https://avocadohead.github.io/Eyal-Izenman-Showreel-Portfolio-Website-2026/#about) · Music, editing and selected projects.
+- [About](https://avocadohead.github.io/Eyal-Izenman-Showreel-Portfolio-Website-2026/#about) · Music, editing and selected projects, with *I Zen Man* and the motto קוֹלֵט הֵדִים, מְתָאֵר אֲוִיר.
 
-Index gives direct access to films, excerpts, artwork, creative code and a recording of the earlier showreel. Reduced motion and browsers without WebGL get an inline index. Opening a film never requires a streaming account.
+Selected work opens with the *Ei motion Reel 2026*, Ei animated in code and finished in After Effects. It plays from YouTube's privacy-enhanced player only after you choose it. Index gives direct access to films, excerpts, artwork, creative code and a recording of the earlier showreel. Reduced motion and browsers without WebGL get an inline index. Opening a film never requires a streaming account.
 
 ## Hosting
 
